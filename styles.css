@@ -1,5 +1,4 @@
-/* styles.css */
-
+/* Reset */
 *,
 *::before,
 *::after {
@@ -9,10 +8,11 @@
 :root {
   --bg-start: #f7f3ee;
   --bg-end: #e9e1d6;
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --border-color: rgba(184, 155, 122, 0.35);
 
-  --text-primary: #2b2b2b;
+  --card-bg: rgba(255, 255, 255, 0.93);
+  --border-color: rgba(194, 162, 111, 0.35);
+
+  --text-primary: #3f3f3f;
   --text-secondary: #6f6a64;
   --accent: #c2a26f;
 
@@ -28,6 +28,7 @@ body {
   font-family: "Inter", system-ui, sans-serif;
   background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 .page {
@@ -39,15 +40,15 @@ body {
   position: relative;
 }
 
-/* Fondo con anillos */
+/* Fondo de anillos */
 .rings-layer {
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='10' y='90' font-size='72'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 160px 160px;
-  opacity: 0.18;
-  animation: floatBackground 50s linear infinite;
+  opacity: 0.16;
+  animation: floatBg 55s linear infinite;
   pointer-events: none;
 }
 
@@ -63,35 +64,72 @@ body {
   backdrop-filter: blur(6px);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 38px 26px 42px;
+  padding: 40px 26px 44px;
   text-align: center;
   border: 1px solid var(--border-color);
   animation: fadeUp 700ms ease-out both;
 }
 
+/* Subtitle */
 .subtitle {
-  margin: 0 0 10px;
+  margin: 0 0 16px;
   font-size: 0.85rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.rings-icon {
-  font-size: 1.8rem;
-  margin-bottom: 8px;
+/* === NOMBRES === */
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.person {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.015em;
+
+  font-size: clamp(1.45rem, 5vw, 2.05rem);
+  text-wrap: balance;
+}
+
+.first-name {
+  display: block;
+}
+
+.last-name {
+  display: block;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Conector */
+.connector {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0;
+}
+
+.ring {
+  font-size: 1.25rem;
+  opacity: 0.6;
   animation: pulse 3s ease-in-out infinite;
 }
 
-
+/* Divider */
 .divider {
   width: 64px;
   height: 1px;
   background-color: var(--accent);
-  margin: 22px auto;
+  margin: 26px auto;
   opacity: 0.6;
 }
 
+/* Fecha */
 .date-time {
   display: flex;
   flex-direction: column;
@@ -117,11 +155,11 @@ body {
   font-style: italic;
 }
 
-/* Animaciones */
+/* Animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -129,34 +167,14 @@ body {
   }
 }
 
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
 
-@keyframes floatBackground {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 600px 800px;
-  }
+@keyframes floatBg {
+  from { background-position: 0 0; }
+  to { background-position: 600px 800px; }
 }
 
 /* Accesibilidad */
@@ -164,58 +182,4 @@ body {
   * {
     animation: none !important;
   }
-}
-
-/* === NUEVO DISEÑO PARA LOS NOMBRES (reemplaza SOLO esta sección en styles.css) === */
-
-.names {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0;
-  text-align: center;
-}
-
-/* Cada persona */
-.person {
-  font-family: "Playfair Display", serif;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-
-  font-size: clamp(1.45rem, 5vw, 2.1rem);
-
-  max-width: 100%;
-  text-wrap: balance;
-  word-break: keep-all;
-}
-
-/* Conector central */
-.connector {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 4px 0;
-}
-
-.ring {
-  font-size: 1.3rem;
-  opacity: 0.75;
-  animation: softPulse 3s ease-in-out infinite;
-}
-
-/* Apellidos un poco más suaves (opcional pero recomendado) */
-.person {
-  color: var(--text-primary);
-}
-
-.person .lastname {
-  font-weight: 600;
-  opacity: 0.9;
-}
-
-/* Animación elegante */
-@keyframes softPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
 }

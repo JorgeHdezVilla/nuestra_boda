@@ -1,4 +1,3 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,24 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Invitación de Boda</title>
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Invitación de Boda" />
-  <meta property="og:description" content="Acompáñanos a celebrar nuestro amor." />
-  <meta property="og:image" content="https://example.com/assets/preview.jpg" />
-  <meta property="og:url" content="https://example.com/" />
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:title" content="¡Nos casamos!" />
+  <meta property="og:description" content="Acompáñanos a celebrar nuestro amor 💍" />
+  <!-- REEMPLAZAR por URL pública real -->
+  <meta property="og:image" content="https://jorgehdezvilla.github.io/nuestra_boda/preview.jpg" />
+  <meta property="og:url" content="https://jorgehdezvilla.github.io/nuestra_boda/" />
   <meta property="og:type" content="website" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Invitación de Boda" />
-  <meta name="twitter:description" content="Acompáñanos a celebrar nuestro amor." />
-  <meta name="twitter:image" content="https://example.com/assets/preview.jpg" />
+  <meta name="twitter:title" content="¡Nos casamos!" />
+  <meta name="twitter:description" content="Acompáñanos a celebrar nuestro amor 💍" />
+  <meta name="twitter:image" content="https://jorgehdezvilla.github.io/nuestra_boda/preview.jpg" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -31,25 +31,24 @@
 </head>
 <body>
   <main class="page">
+    <!-- Fondo decorativo -->
     <div class="rings-layer" aria-hidden="true"></div>
 
     <section class="hero">
       <article class="card">
         <p id="subtitle" class="subtitle"></p>
 
-        <div class="rings-icon" aria-hidden="true">💍</div>
-
-        <h1 id="coupleNames" class="names">
-          <span class="person bride"></span>
+        <h1 class="names">
+          <span class="person bride" id="brideName"></span>
 
           <span class="connector">
             <span class="ring">💍</span>
           </span>
 
-          <span class="person groom"></span>
+          <span class="person groom" id="groomName"></span>
         </h1>
 
-        <div class="divider" aria-hidden="true"></div>
+        <div class="divider"></div>
 
         <div class="date-time">
           <p id="weddingDate" class="date"></p>
